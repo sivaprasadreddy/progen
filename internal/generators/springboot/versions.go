@@ -47,7 +47,7 @@ const (
 	mysqlImage                             = "mysql:9"
 	mariadbImage                           = "mariadb:12"
 	flociImage                             = "floci/floci:latest-compat"
-	mailpitImage                           = "axllent/mailpit:v1"
+	mailpitImage                           = "axllent/mailpit:v1.34"
 	rabbitmqImage                          = "rabbitmq:4-management"
 	redisImage                             = "redis:8-alpine"
 	grafanaLgtmImage                       = "grafana/otel-lgtm:0.41.2"
