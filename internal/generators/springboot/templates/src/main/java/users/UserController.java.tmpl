@@ -19,6 +19,15 @@ class UserController {
         this.userService = userService;
     }
 
+    @GetMapping("/")
+    String home() {
+        // Signed-in users go straight to their dashboard; anonymous visitors see the home page.
+        if (AuthUtils.isAuthenticated()) {
+            return "redirect:/dashboard";
+        }
+        return "index";
+    }
+
     @GetMapping("/login")
     String loginForm() {
         return "login";

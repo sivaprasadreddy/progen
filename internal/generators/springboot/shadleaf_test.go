@@ -68,7 +68,7 @@ func TestShadleafProjectUsesShadleafViewsWithoutTailwind(t *testing.T) {
 	main := readProjectFile(t, projectDir, resources+"templates/layout/main.html")
 	require.Contains(t, main, `<sl:sidebar variant="inset" collapsible="icon">`)
 	require.Contains(t, main, "<sl:sidebar-trigger/>")
-	require.Contains(t, main, "<sl:user-menu>")
+	require.Contains(t, main, "<sl:user-menu/>")
 	require.Contains(t, readProjectFile(t, projectDir, resources+"templates/dashboard.html"), "layout/main :: layout(")
 
 	props := readProjectFile(t, projectDir, resources+"application.properties")
@@ -164,9 +164,16 @@ func TestServerRenderedViewsServeTheDashboardAndRenderUnknownUrlsAs404(t *testin
 		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"users/UserController.java"), `@GetMapping("/dashboard")`, frontend)
 		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"config/GlobalExceptionHandler.java"),
 			"@ExceptionHandler(NoResourceFoundException.class)", frontend)
-		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"config/WebSecurityConfig.java"), `"/"`, frontend)
-		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"config/WebMvcConfig.java"),
-			`registry.addViewController("/").setViewName("index")`, frontend)
+		security := readProjectFile(t, result.ProjectDir, basePackageDir+"config/WebSecurityConfig.java")
+		require.Contains(t, security, `"/"`, frontend)
+		require.Contains(t, security, `defaultSuccessUrl("/dashboard")`, frontend)
+		controller := readProjectFile(t, result.ProjectDir, basePackageDir+"users/UserController.java")
+		require.Contains(t, controller, `@GetMapping("/")`, frontend)
+		require.Contains(t, controller, `return "redirect:/dashboard";`, frontend)
+		require.Contains(t, controller, "AuthUtils.isAuthenticated()", frontend)
+		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"users/AuthUtils.java"),
+			"public static boolean isAuthenticated()", frontend)
+		require.NotContains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"config/WebMvcConfig.java"), "addViewController", frontend)
 		require.Contains(t, readProjectFile(t, result.ProjectDir, "pom.xml"), "<artifactId>font-awesome</artifactId>", frontend)
 	}
 	pc := DefaultProjectConfig()

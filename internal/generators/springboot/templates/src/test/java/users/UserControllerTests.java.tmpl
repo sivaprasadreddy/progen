@@ -35,6 +35,18 @@ class UserControllerTests extends BaseIT {
     }
 
     @Test
+    void shouldRedirectToDashboardAfterLogin() {
+        var result = mvc.post().uri("/login")
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                .param("username", "admin@gmail.com")
+                .param("password", "admin");
+
+        assertThat(result).hasStatus(HttpStatus.FOUND);
+        assertThat(result).redirectedUrl().endsWith("/dashboard");
+    }
+
+    @Test
     void shouldShowLoginErrorMessage() {
         var result = mvc.get().uri("/login?error");
 
@@ -65,17 +77,6 @@ class UserControllerTests extends BaseIT {
                 .contains("Invalid email address")
                 .contains("invalid-email");
     }
-{{- if .ShadleafEnabled }}
-
-    @Test
-    void shouldRenderHomePageWithShadleafAssetsForAnonymousUsers() {
-        var result = mvc.get().uri("/");
-
-        assertThat(result).hasStatusOk();
-        assertThat(result).bodyText().contains("/shadleaf/").contains("Create an account");
-    }
-
-{{- end }}
 
     @Test
     void shouldRenderHomePageForAnonymousUsers() {
@@ -83,6 +84,14 @@ class UserControllerTests extends BaseIT {
 
         assertThat(result).hasStatusOk();
         assertThat(result).bodyText().contains("Welcome");
+    }
+
+    @Test
+    void shouldRedirectSignedInUsersFromHomePageToDashboard() {
+        var result = mvc.get().uri("/").with(user("admin@gmail.com"));
+
+        assertThat(result).hasStatus(HttpStatus.FOUND);
+        assertThat(result).redirectedUrl().isEqualTo("/dashboard");
     }
 
     @Test

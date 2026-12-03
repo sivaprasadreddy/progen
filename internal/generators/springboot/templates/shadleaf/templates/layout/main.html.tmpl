@@ -38,12 +38,6 @@
               Dashboard
             </sl:sidebar-menu-button>
           </sl:sidebar-menu-item>
-          <sl:sidebar-menu-item>
-            <sl:sidebar-menu-button th:href="@{/}" th:active="${#slNav.current('/')}" tooltip="Home">
-              <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
-              Home
-            </sl:sidebar-menu-button>
-          </sl:sidebar-menu-item>
         </sl:sidebar-menu>
       </sl:sidebar-group>
       <sl:sidebar-group id="nav-resources">
@@ -70,9 +64,7 @@
       </sl:sidebar-group>
     </sl:sidebar-content>
     <sl:sidebar-footer>
-      <sl:user-menu>
-        <sl:dropdown-menu-item as="a" th:href="@{/}"><sl:icon name="house"/>Home</sl:dropdown-menu-item>
-      </sl:user-menu>
+      <sl:user-menu/>
     </sl:sidebar-footer>
   </sl:sidebar>
   <sl:sidebar-inset>
