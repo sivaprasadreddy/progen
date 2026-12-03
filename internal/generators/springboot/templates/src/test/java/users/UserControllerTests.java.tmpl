@@ -78,6 +78,14 @@ class UserControllerTests extends BaseIT {
 {{- end }}
 
     @Test
+    void shouldRenderHomePageForAnonymousUsers() {
+        var result = mvc.get().uri("/");
+
+        assertThat(result).hasStatusOk();
+        assertThat(result).bodyText().contains("Welcome");
+    }
+
+    @Test
     void shouldRedirectAnonymousUsersFromDashboardToLogin() {
         var result = mvc.get().uri("/dashboard");
 

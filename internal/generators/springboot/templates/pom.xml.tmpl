@@ -29,7 +29,7 @@
 {{- if .EmailSupport }}
         <tc-mailpit.version>{{ .TcMailpitVersion }}</tc-mailpit.version>
 {{- end }}
-{{- if and .ServerRenderedViews (not .ShadleafEnabled) }}
+{{- if .ServerRenderedViews }}
         <font_awesome.version>{{ .FontAwesomeVersion }}</font_awesome.version>
 {{ end }}
 {{- if .ShadleafEnabled }}
@@ -301,13 +301,11 @@
             <groupId>org.webjars</groupId>
             <artifactId>webjars-locator-lite</artifactId>
         </dependency>
-        {{- if not .ShadleafEnabled }}
         <dependency>
             <groupId>org.webjars</groupId>
             <artifactId>font-awesome</artifactId>
             <version>${font_awesome.version}</version>
         </dependency>
-        {{- end }}
         {{ end }}
         {{- if .HTMXSupport }}
         <dependency>

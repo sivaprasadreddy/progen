@@ -91,7 +91,7 @@ func TestShadleafProjectUsesShadleafViewsWithoutTailwind(t *testing.T) {
 	require.Contains(t, pom, "<artifactId>shadleaf-spring-boot-starter</artifactId>")
 	require.Contains(t, pom, "<shadleaf.version>"+shadleafVersion+"</shadleaf.version>")
 	require.NotContains(t, pom, "thymeleaf-layout-dialect")
-	require.NotContains(t, pom, "font-awesome")
+	require.Contains(t, pom, "<artifactId>font-awesome</artifactId>")
 
 	basePackageDir := "src/main/java/com/mycompany/myapp/"
 	security := readProjectFile(t, projectDir, basePackageDir+"config/WebSecurityConfig.java")
@@ -110,7 +110,7 @@ func TestShadleafProjectWithGradle(t *testing.T) {
 	require.Contains(t, gradle, `implementation "io.github.wimdeblauwe:shadleaf-spring-boot-starter:${shadleafVersion}"`)
 	require.Contains(t, gradle, `set("shadleafVersion", "`+shadleafVersion+`")`)
 	require.NotContains(t, gradle, "thymeleaf-layout-dialect")
-	require.NotContains(t, gradle, "font-awesome")
+	require.Contains(t, gradle, `implementation "org.webjars:font-awesome:${fontawesomeVersion}"`)
 	require.Contains(t, readProjectFile(t, projectDir, "src/main/resources/templates/layout/main.html"), "htmx.min.js")
 
 	loaded, warnings, err := LoadConfigFile(filepath.Join(projectDir, ProjectConfigFile))
@@ -164,6 +164,10 @@ func TestServerRenderedViewsServeTheDashboardAndRenderUnknownUrlsAs404(t *testin
 		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"users/UserController.java"), `@GetMapping("/dashboard")`, frontend)
 		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"config/GlobalExceptionHandler.java"),
 			"@ExceptionHandler(NoResourceFoundException.class)", frontend)
+		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"config/WebSecurityConfig.java"), `"/"`, frontend)
+		require.Contains(t, readProjectFile(t, result.ProjectDir, basePackageDir+"config/WebMvcConfig.java"),
+			`registry.addViewController("/").setViewName("index")`, frontend)
+		require.Contains(t, readProjectFile(t, result.ProjectDir, "pom.xml"), "<artifactId>font-awesome</artifactId>", frontend)
 	}
 	pc := DefaultProjectConfig()
 	pc.Frontend = FrontendJTE

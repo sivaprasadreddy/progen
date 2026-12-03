@@ -23,8 +23,8 @@ class WebSecurityConfig {
         "/actuator/info/**",
         "/error",
         "/login",
-        "/registration"{{ if .ShadleafEnabled }},
-        "/"{{ end }}
+        "/registration",
+        "/"
     };
 
     @Bean

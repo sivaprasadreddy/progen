@@ -47,7 +47,7 @@ ext {
 {{- if .SpringAISupport }}
   set("springAiVersion", "{{ .SpringAIVersion }}")
 {{- end }}
-{{- if and .ServerRenderedViews (not .ShadleafEnabled) }}
+{{- if .ServerRenderedViews }}
   set("fontawesomeVersion", "{{ .FontAwesomeVersion }}")
 {{- end }}
 {{- if .ShadleafEnabled }}
@@ -170,9 +170,7 @@ dependencies {
     {{- end }}
     {{- if or .ThymeleafSupport .JTESupport }}
     implementation "org.webjars:webjars-locator-lite"
-    {{- if not .ShadleafEnabled }}
     implementation "org.webjars:font-awesome:${fontawesomeVersion}"
-    {{- end }}
     {{- end }}
     {{- if .HTMXSupport }}
     implementation "org.webjars.npm:htmx.org:${htmxVersion}"
