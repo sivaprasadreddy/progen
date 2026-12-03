@@ -80,7 +80,8 @@ func TestShadleafProjectUsesShadleafViewsWithoutTailwind(t *testing.T) {
 	var pkg map[string]any
 	require.NoError(t, json.Unmarshal([]byte(readProjectFile(t, projectDir, "package.json")), &pkg))
 	require.Equal(t, "./shadleaf.web-types.json", pkg["web-types"])
-	require.Contains(t, readProjectFile(t, projectDir, ".gitignore"), "shadleaf.web-types.json")
+	require.Contains(t, readProjectFile(t, projectDir, "shadleaf.web-types.json"), `"sl:site-header"`)
+	require.NotContains(t, readProjectFile(t, projectDir, ".gitignore"), "shadleaf.web-types.json")
 
 	agents := readProjectFile(t, projectDir, "AGENTS.md")
 	require.Contains(t, agents, "## Shadleaf (Thymeleaf UI components)")

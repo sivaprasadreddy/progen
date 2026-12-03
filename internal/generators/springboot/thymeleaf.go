@@ -49,7 +49,7 @@ const shadleafTemplatesDir = "shadleaf/"
 
 // createShadleafFiles generates the Shadleaf views: a public layout with a site header,
 // a main layout with a sidebar that collapses to icons, the pages using them, the
-// application's stylesheet, and a package.json pointing IntelliJ IDEA and WebStorm at
+// application's stylesheet, the shadleaf.web-types.json file, and a package.json pointing IntelliJ IDEA and WebStorm at
 // the web-types file the application writes for completing Shadleaf's sl:* tags.
 func (t ThymeleafConfig) createShadleafFiles(pc ProjectConfig) error {
 	templateMap := map[string]string{
@@ -70,6 +70,9 @@ func (t ThymeleafConfig) createShadleafFiles(pc ProjectConfig) error {
 		if err != nil {
 			return err
 		}
+	}
+	if err := t.pg.copyTemplateFile(pc, shadleafTemplatesDir+"shadleaf.web-types.json", "shadleaf.web-types.json"); err != nil {
+		return err
 	}
 	return t.pg.executeTemplate(pc, shadleafTemplatesDir+"package.json.tmpl", "package.json")
 }

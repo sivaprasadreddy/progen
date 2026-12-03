@@ -3,42 +3,6 @@
 ## Prerequisites
 * JDK 25
 * Docker and Docker Compose
-{{- if .SpringAISupport }}
-
-This application uses [Spring AI](https://docs.spring.io/spring-ai/reference/) with the following chat model providers:
-{{- if .OllamaSupport }}
-* **Ollama** (`ollama`) - runs locally. `compose.yml` includes an `ollama` service, and the `local` profile pulls the configured model (`OLLAMA_CHAT_MODEL`, default `llama3.2`) on first use.
-{{- end }}
-{{- if .OpenAISupport }}
-* **OpenAI** (`openai`) - set the `OPENAI_API_KEY` environment variable.
-{{- end }}
-{{- if .AnthropicSupport }}
-* **Anthropic** (`anthropic`) - set the `ANTHROPIC_API_KEY` environment variable.
-{{- end }}
-
-The active chat model is selected by the `spring.ai.model.chat` property (default: `{{ .DefaultAIChatModel }}`).
-To switch providers, set the `SPRING_AI_MODEL_CHAT` environment variable to one of: {{ range $i, $m := .SpringAIModels }}{{ if $i }}, {{ end }}`{{ $m }}`{{ end }}.
-
-Use `AiChatService` (or inject `ChatClient.Builder`) to talk to the model.
-{{- end }}
-
-{{- if .ShadleafEnabled }}
-
-## Shadleaf
-The Thymeleaf views use [Shadleaf](https://shadleaf.dev/{{ .ShadleafVersion }}/getting-started/), UI components as
-Thymeleaf tags with the `sl:` prefix, with Shadleaf's standalone CSS (no Tailwind CSS).
-
-* `templates/layout/public.html` is the layout of public pages (home, login, registration, errors): a site header with the theme toggle and the user menu.
-* `templates/layout/main.html` is the layout of signed-in pages (see `dashboard.html`): a sidebar that collapses to icons.
-* `static/css/application.css` holds the application's own styles.
-* The look is set by `shadleaf.skin` in `application.properties`: `vega` by default, or another skin (`lyra`, `nova`, `maia`, `mira`, `luma`, `rhea`, `sera`, `sketch`) through the `SHADLEAF_SKIN` environment variable.
-
-**IDE completion:** with the `local` profile active (`SPRING_PROFILES_ACTIVE=local`), the application writes
-`shadleaf.web-types.json` on startup, which IntelliJ IDEA and WebStorm read through `package.json`
-to complete the `sl:*` tags and their attributes. See [IDE completion](https://shadleaf.dev/{{ .ShadleafVersion }}/ide-completion/).
-
-**Coding agents:** `AGENTS.md` has the Shadleaf rules. See [Using Shadleaf with coding agents](https://shadleaf.dev/{{ .ShadleafVersion }}/coding-agents/).
-{{- end }}
 
 {{ if .TaskfileSupport -}}
 ## Using Taskfile

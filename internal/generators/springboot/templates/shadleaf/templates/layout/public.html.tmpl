@@ -29,7 +29,7 @@
     </th:block>
     <th:block th:unless="${#slUser.signedIn}">
       <sl:button as="a" th:href="@{/login}" variant="ghost" size="sm">Sign in</sl:button>
-      <sl:button as="a" th:href="@{/registration}" size="sm">Create an account</sl:button>
+      <sl:button as="a" th:href="@{/registration}" size="sm">Register</sl:button>
     </th:block>
   </sl:slot>
 </sl:site-header>

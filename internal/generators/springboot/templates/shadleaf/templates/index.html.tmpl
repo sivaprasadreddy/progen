@@ -4,9 +4,8 @@
 <body>
 <div id="page-content" class="hero">
   <h1>Welcome to <span th:text="#{app.name}">{{ .AppName }}</span></h1>
-  <p class="lead">A Spring Boot application with Thymeleaf views built with Shadleaf components.</p>
   <div class="actions">
-    <sl:button as="a" th:href="@{/registration}" size="lg">Create an account</sl:button>
+    <sl:button as="a" th:href="@{/registration}" size="lg">Register</sl:button>
     <sl:button as="a" th:href="@{/login}" size="lg" variant="outline">Sign in</sl:button>
   </div>
 </div>
