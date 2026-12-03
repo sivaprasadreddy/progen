@@ -257,6 +257,12 @@ func TestHTMXGoesWithServerRenderedFrontends(t *testing.T) {
 	if w.selection.Frontend.HTMX || tt.HasText("HTMX") {
 		t.Errorf("HTMX kept with React: %+v", w.selection.Frontend)
 	}
+	click(t, tt, "Thymeleaf")
+	click(t, tt, "HTMX")
+	click(t, tt, "Vue")
+	if w.selection.Frontend.Type != config.FrontendVue || w.selection.Frontend.HTMX || tt.HasText("HTMX") {
+		t.Errorf("unexpected frontend after choosing Vue: %+v", w.selection.Frontend)
+	}
 }
 
 func TestShadleafGoesWithThymeleaf(t *testing.T) {

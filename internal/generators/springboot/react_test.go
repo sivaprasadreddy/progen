@@ -95,6 +95,7 @@ func TestFrontendFlags(t *testing.T) {
 		distDir  string
 	}{
 		{FrontendReact, true, true, "dist"},
+		{FrontendVue, true, true, "dist"},
 		{FrontendAngular, true, true, "dist/frontend/browser"},
 		{FrontendNone, false, true, "dist/frontend/browser"},
 		{FrontendThymeleaf, false, false, "dist/frontend/browser"},

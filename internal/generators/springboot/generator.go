@@ -122,16 +122,21 @@ func (pc ProjectConfig) ReactSupport() bool {
 	return pc.Frontend == FrontendReact
 }
 
-// SPASupport reports whether a single page application frontend (Angular or React)
+// VueSupport reports whether a Vue frontend should be generated.
+func (pc ProjectConfig) VueSupport() bool {
+	return pc.Frontend == FrontendVue
+}
+
+// SPASupport reports whether a single page application frontend (Angular, React or Vue)
 // is built with npm and bundled into the Spring Boot application.
 func (pc ProjectConfig) SPASupport() bool {
-	return pc.AngularSupport() || pc.ReactSupport()
+	return pc.AngularSupport() || pc.ReactSupport() || pc.VueSupport()
 }
 
 // FrontendDistDir returns the build output directory of the SPA frontend,
 // relative to the frontend/ directory.
 func (pc ProjectConfig) FrontendDistDir() string {
-	if pc.ReactSupport() {
+	if pc.ReactSupport() || pc.VueSupport() {
 		return "dist"
 	}
 	return "dist/frontend/browser"
@@ -291,6 +296,7 @@ func (pg projectGenerator) generate(ctx context.Context, pc ProjectConfig) error
 		NewRenovateConfig(pg),
 		NewAngularConfig(pg),
 		NewReactConfig(pg),
+		NewVueConfig(pg),
 		NewAIConfig(pg),
 	}
 

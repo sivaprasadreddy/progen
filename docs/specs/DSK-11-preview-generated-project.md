@@ -64,7 +64,7 @@ The user clicks **Preview** in the Review step's action bar.
 
 ### Edge cases
 
-- A project with no frontend, or with any of the frontends (Thymeleaf, JTE, Angular, React), previews the same way. The tree shows whatever that configuration generates.
+- A project with no frontend, or with any of the frontends (Thymeleaf, JTE, Angular, React, Vue), previews the same way. The tree shows whatever that configuration generates.
 - If no ZIP exists yet, generating from the preview names it `<app-name>.zip`. If `<app-name>.zip` already exists in `~/Downloads`, it is named `<app-name>-1.zip`, `<app-name>-2.zip` and so on.
 
 ## Business Rules

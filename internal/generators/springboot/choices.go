@@ -58,6 +58,7 @@ func Choices() ConfigChoices {
 			{FrontendJTE.String(), FrontendJTE.String()},
 			{FrontendAngular.String(), FrontendAngular.String()},
 			{FrontendReact.String(), FrontendReact.String()},
+			{FrontendVue.String(), FrontendVue.String()},
 		},
 		SpringAIModels: aiModels,
 	}

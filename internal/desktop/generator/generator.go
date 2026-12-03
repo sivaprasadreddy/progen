@@ -198,6 +198,7 @@ func toProjectConfig(configuration config.GeneratorConfiguration) springboot.Pro
 		config.FrontendJTE:       springboot.FrontendJTE,
 		config.FrontendAngular:   springboot.FrontendAngular,
 		config.FrontendReact:     springboot.FrontendReact,
+		config.FrontendVue:       springboot.FrontendVue,
 	}
 	taskRunners := map[config.TaskRunner]springboot.TaskRunner{
 		config.TaskRunnerMise:     springboot.TaskRunnerMise,

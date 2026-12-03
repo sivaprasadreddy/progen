@@ -135,6 +135,7 @@ func TestParseConfigReturnsWarningsForReplacedValues(t *testing.T) {
 
 func TestFeaturesRoundTrip(t *testing.T) {
 	require.NotContains(t, AvailableFeatures(FrontendReact), FeatureHTMXSupport)
+	require.NotContains(t, AvailableFeatures(FrontendVue), FeatureHTMXSupport)
 	require.Contains(t, AvailableFeatures(FrontendJTE), FeatureHTMXSupport)
 
 	pc := ProjectConfig{Frontend: FrontendThymeleaf}

@@ -97,6 +97,20 @@ func TestToProjectConfigMapsReactWithTaskfile(t *testing.T) {
 	}
 }
 
+func TestToProjectConfigMapsVue(t *testing.T) {
+	c := validConfiguration()
+	c.Frontend.Type = config.FrontendVue
+
+	if err := config.Validate(c); err != nil {
+		t.Fatalf("expected valid configuration, got %v", err)
+	}
+	pc := toProjectConfig(c)
+
+	if pc.Frontend != springboot.FrontendVue || !pc.VueSupport() || !pc.SPASupport() || pc.HTMXSupport {
+		t.Errorf("unexpected frontend mapping: %+v", pc)
+	}
+}
+
 func TestToProjectConfigMapsMiseTaskRunner(t *testing.T) {
 	pc := toProjectConfig(validConfiguration())
 	if pc.TaskRunner != springboot.TaskRunnerMise || !pc.MiseSupport() {

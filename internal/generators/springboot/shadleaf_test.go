@@ -32,7 +32,7 @@ func readProjectFile(t *testing.T, projectDir, path string) string {
 
 func TestShadleafIsOfferedOnlyForThymeleaf(t *testing.T) {
 	require.Contains(t, AvailableFeatures(FrontendThymeleaf), FeatureShadleafSupport)
-	for _, f := range []Frontend{FrontendNone, FrontendJTE, FrontendAngular, FrontendReact} {
+	for _, f := range []Frontend{FrontendNone, FrontendJTE, FrontendAngular, FrontendReact, FrontendVue} {
 		require.NotContains(t, AvailableFeatures(f), FeatureShadleafSupport, f)
 	}
 

@@ -36,7 +36,7 @@ Each requirement is a feature or use case. Status values: `COMPLETED`, `IN PROGR
 | DSK-07 | Include three built-in templates: REST API, Thymeleaf + HTMX, Angular                                                    | COMPLETED |
 | DSK-08 | Let the user set the defaults for new projects (version, Group ID, build tool, task runner) and restore the built-in values | COMPLETED |
 | DSK-09 | Store templates and defaults as JSON in the OS user-data directory (e.g. `~/Library/Application Support/Progen Desktop/`) | COMPLETED |
-| DSK-10 | Configure security from the chosen frontend: session login for Thymeleaf/JTE, JWT for REST API, Angular and React        | COMPLETED |
+| DSK-10 | Configure security from the chosen frontend: session login for Thymeleaf/JTE, JWT for REST API, Angular, React and Vue   | COMPLETED |
 | DSK-11 | Preview the generated project (file tree and read-only file contents) from the Review step before saving the ZIP         | COMPLETED |
 
 ## 4. Generated project: project setup
@@ -65,7 +65,7 @@ Each requirement is a feature or use case. Status values: `COMPLETED`, `IN PROGR
 | WEB-01 | REST API only (no frontend)                                                 | COMPLETED |
 | WEB-02 | Server-rendered web app with Thymeleaf or JTE, styled with TailwindCSS       | COMPLETED |
 | WEB-03 | Optional HTMX (with htmx-spring-boot) for Thymeleaf and JTE                 | COMPLETED |
-| WEB-04 | Single-page app with Angular, or React with Vite, styled with TailwindCSS    | COMPLETED |
+| WEB-04 | Single-page app with Angular, React or Vue (Vite), styled with TailwindCSS  | COMPLETED |
 | WEB-05 | API documentation with Swagger UI (springdoc-openapi)                       | COMPLETED |
 | WEB-06 | Optional Shadleaf components for Thymeleaf, skin from SHADLEAF_SKIN (default vega) | COMPLETED |
 

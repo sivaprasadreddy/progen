@@ -16,6 +16,7 @@ const (
 	FrontendJTE       Frontend = "JTE"
 	FrontendAngular   Frontend = "Angular"
 	FrontendReact     Frontend = "React"
+	FrontendVue       Frontend = "Vue"
 )
 
 func (f Frontend) String() string {
@@ -24,7 +25,7 @@ func (f Frontend) String() string {
 
 func (f Frontend) IsValid() bool {
 	switch f {
-	case FrontendNone, FrontendThymeleaf, FrontendJTE, FrontendAngular, FrontendReact:
+	case FrontendNone, FrontendThymeleaf, FrontendJTE, FrontendAngular, FrontendReact, FrontendVue:
 		return true
 	default:
 		return false

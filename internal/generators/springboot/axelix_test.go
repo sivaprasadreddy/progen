@@ -11,7 +11,7 @@ import (
 
 func TestAxelixGeneration(t *testing.T) {
 	for _, buildTool := range []BuildTool{Maven, Gradle} {
-		for _, frontend := range []Frontend{FrontendNone, FrontendThymeleaf, FrontendJTE, FrontendAngular, FrontendReact} {
+		for _, frontend := range []Frontend{FrontendNone, FrontendThymeleaf, FrontendJTE, FrontendAngular, FrontendReact, FrontendVue} {
 			for _, enabled := range []bool{false, true} {
 				name := buildTool.String() + "/" + frontend.String() + "/disabled"
 				if enabled {

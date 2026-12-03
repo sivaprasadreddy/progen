@@ -26,6 +26,7 @@ var frontendOptions = []option[config.FrontendType]{
 	{config.FrontendJTE, "JTE", "Server-rendered web application using Java Template Engine"},
 	{config.FrontendAngular, "Angular", "Spring Boot backend with an Angular single-page application"},
 	{config.FrontendReact, "React", "Spring Boot backend with a React (Vite) single-page application"},
+	{config.FrontendVue, "Vue", "Spring Boot backend with a Vue (Vite) single-page application"},
 }
 
 var databaseOptions = []option[config.DatabaseEngine]{
@@ -65,7 +66,7 @@ var aiModelOptions = []option[config.AIModel]{
 var labels = map[string]string{
 	"maven": "Maven", "gradle": "Gradle",
 	"mise": "Mise", "taskfile": "Taskfile (with SDKMAN)",
-	"none": "None (REST API)", "thymeleaf": "Thymeleaf", "jte": "JTE", "angular": "Angular", "react": "React",
+	"none": "None (REST API)", "thymeleaf": "Thymeleaf", "jte": "JTE", "angular": "Angular", "react": "React", "vue": "Vue",
 	"postgresql": "PostgreSQL", "mysql": "MySQL", "mariadb": "MariaDB",
 	"flyway": "Flyway", "liquibase": "Liquibase",
 	"spring-data-jpa": "Spring Data JPA", "spring-jdbc-client": "Spring JdbcClient", "jooq": "jOOQ",

@@ -40,6 +40,7 @@ const (
 	FrontendJTE       FrontendType = "jte"
 	FrontendAngular   FrontendType = "angular"
 	FrontendReact     FrontendType = "react"
+	FrontendVue       FrontendType = "vue"
 )
 
 // DatabaseEngine is the database the generated project connects to.
@@ -162,7 +163,7 @@ func Validate(configuration GeneratorConfiguration) error {
 	}
 
 	frontend := configuration.Frontend
-	if !slices.Contains([]FrontendType{FrontendNone, FrontendThymeleaf, FrontendJTE, FrontendAngular, FrontendReact}, frontend.Type) {
+	if !slices.Contains([]FrontendType{FrontendNone, FrontendThymeleaf, FrontendJTE, FrontendAngular, FrontendReact, FrontendVue}, frontend.Type) {
 		return fmt.Errorf("unsupported frontend type %q", frontend.Type)
 	}
 	if frontend.HTMX && !IsServerRendered(frontend.Type) {

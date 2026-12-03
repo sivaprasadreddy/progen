@@ -64,6 +64,8 @@ func TestGenerateSpringBootWithAllFeatures(t *testing.T) {
 		{sb.FrontendAngular, sb.Gradle, sb.SpringDataJPA, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, false, nil},
 		{sb.FrontendReact, sb.Maven, sb.SpringDataJPA, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, false, nil},
 		{sb.FrontendReact, sb.Gradle, sb.SpringJdbcClient, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, false, nil},
+		{sb.FrontendVue, sb.Maven, sb.SpringJdbcClient, sb.PostgreSQL, sb.Liquibase, false, false, false, false, false, false, false, false, nil},
+		{sb.FrontendVue, sb.Gradle, sb.SpringDataJPA, sb.MariaDB, sb.Flyway, false, false, false, false, false, false, false, false, nil},
 		{sb.FrontendNone, sb.Maven, sb.SpringJOOQ, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, false, nil},
 		{sb.FrontendNone, sb.Gradle, sb.SpringJOOQ, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, false, nil},
 	}

@@ -32,6 +32,7 @@ func TestValidateRejectsInvalidCombinations(t *testing.T) {
 		"missing task runner": func(c *GeneratorConfiguration) { c.Project.TaskRunner = "" },
 		"unknown task runner": func(c *GeneratorConfiguration) { c.Project.TaskRunner = "make" },
 		"htmx with react":     func(c *GeneratorConfiguration) { c.Frontend.Type = FrontendReact; c.Frontend.HTMX = true },
+		"htmx with vue":       func(c *GeneratorConfiguration) { c.Frontend.Type = FrontendVue; c.Frontend.HTMX = true },
 		"htmx without views":  func(c *GeneratorConfiguration) { c.Frontend.HTMX = true },
 		"unknown ai provider": func(c *GeneratorConfiguration) { c.AIModels = []AIModel{"gemini"} },
 		"shadleaf with jte":   func(c *GeneratorConfiguration) { c.Frontend.Type = FrontendJTE; c.Frontend.Shadleaf = true },
