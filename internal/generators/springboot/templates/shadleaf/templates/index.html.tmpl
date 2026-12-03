@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/public :: layout('Home', ~{::#page-content})}">
+<body>
+<div id="page-content" class="hero">
+  <h1>Welcome to <span th:text="#{app.name}">{{ .AppName }}</span></h1>
+  <p class="lead">A Spring Boot application with Thymeleaf views built with Shadleaf components.</p>
+  <div class="actions">
+    <th:block th:if="${#slUser.signedIn}">
+      <sl:button as="a" th:href="@{/dashboard}" size="lg">
+        Go to dashboard
+        <sl:slot name="icon-end"><sl:icon name="arrow-right"/></sl:slot>
+      </sl:button>
+    </th:block>
+    <th:block th:unless="${#slUser.signedIn}">
+      <sl:button as="a" th:href="@{/registration}" size="lg">Create an account</sl:button>
+      <sl:button as="a" th:href="@{/login}" size="lg" variant="outline">Sign in</sl:button>
+    </th:block>
+  </div>
+</div>
+</body>
+</html>

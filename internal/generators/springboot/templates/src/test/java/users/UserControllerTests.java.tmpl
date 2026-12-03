@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import org.springframework.test.context.jdbc.Sql;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -63,5 +64,40 @@ class UserControllerTests extends BaseIT {
                 .contains("Name is required")
                 .contains("Invalid email address")
                 .contains("invalid-email");
+    }
+{{- if .ShadleafEnabled }}
+
+    @Test
+    void shouldRenderHomePageWithShadleafAssetsForAnonymousUsers() {
+        var result = mvc.get().uri("/");
+
+        assertThat(result).hasStatusOk();
+        assertThat(result).bodyText().contains("/shadleaf/").contains("Create an account");
+    }
+
+{{- end }}
+
+    @Test
+    void shouldRedirectAnonymousUsersFromDashboardToLogin() {
+        var result = mvc.get().uri("/dashboard");
+
+        assertThat(result).hasStatus(HttpStatus.FOUND);
+        assertThat(result).redirectedUrl().endsWith("/login");
+    }
+
+    @Test
+    void shouldRenderDashboardForSignedInUsers() {
+        var result = mvc.get().uri("/dashboard").with(user("admin@gmail.com"));
+
+        assertThat(result).hasStatusOk();
+        assertThat(result).bodyText().contains("Dashboard").contains("admin@gmail.com");
+    }
+
+    @Test
+    void shouldRenderNotFoundPageForUnknownUrls() {
+        var result = mvc.get().uri("/no-such-page").with(user("admin@gmail.com"));
+
+        assertThat(result).hasStatus(HttpStatus.NOT_FOUND);
+        assertThat(result).bodyText().contains("404 - Page Not Found");
     }
 }

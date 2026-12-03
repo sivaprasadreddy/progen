@@ -237,9 +237,15 @@ func (w *Wizard) projectComplete() bool {
 	return true
 }
 
-// setFrontend chooses a frontend. HTMX stays only with a server-rendered one.
+// setFrontend chooses a frontend. HTMX stays only with a server-rendered one,
+// Shadleaf only with Thymeleaf.
 func (w *Wizard) setFrontend(t config.FrontendType) {
-	w.selection.Frontend = config.FrontendSettings{Type: t, HTMX: config.IsServerRendered(t) && w.selection.Frontend.HTMX}
+	previous := w.selection.Frontend
+	w.selection.Frontend = config.FrontendSettings{
+		Type:     t,
+		HTMX:     config.IsServerRendered(t) && previous.HTMX,
+		Shadleaf: t == config.FrontendThymeleaf && previous.Shadleaf,
+	}
 	w.dropStalePreview()
 }
 
@@ -372,6 +378,7 @@ func cloneConfiguration(c config.GeneratorConfiguration) config.GeneratorConfigu
 func (w *Wizard) configuration() config.GeneratorConfiguration {
 	c := cloneConfiguration(w.selection)
 	c.Frontend.HTMX = config.IsServerRendered(c.Frontend.Type) && c.Frontend.HTMX
+	c.Frontend.Shadleaf = c.Frontend.Type == config.FrontendThymeleaf && c.Frontend.Shadleaf
 	return c
 }
 
@@ -495,6 +502,9 @@ func templateSummary(c config.GeneratorConfiguration) string {
 		frontend = label(c.Frontend.Type)
 		if c.Frontend.HTMX {
 			frontend += " + HTMX"
+		}
+		if c.Frontend.Shadleaf && c.Frontend.Type == config.FrontendThymeleaf {
+			frontend += " + Shadleaf"
 		}
 	}
 	parts := []string{label(c.Project.BuildTool), frontend, label(c.Database.Engine), label(c.Database.PersistenceFramework)}

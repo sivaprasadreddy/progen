@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/public :: layout('Create an account', ~{::#page-content})}">
+<body>
+<div id="page-content" class="auth">
+  <sl:card class="auth-card">
+    <sl:card-header>
+      <sl:card-title level="1">Create your account</sl:card-title>
+      <sl:card-description>Join the platform.</sl:card-description>
+    </sl:card-header>
+    <sl:card-content>
+      <form id="registrationForm" method="post" th:action="@{/registration}" th:object="${user}" novalidate>
+        <sl:field-group>
+          <sl:form-errors/>
+          <sl:field th:field="*{name}">
+            <sl:field-label>Name</sl:field-label>
+            <sl:input autocomplete="name" placeholder="Your name"/>
+            <sl:field-error/>
+          </sl:field>
+          <sl:field th:field="*{email}">
+            <sl:field-label>Email</sl:field-label>
+            <sl:input type="email" autocomplete="email" placeholder="you@example.com"/>
+            <sl:field-error/>
+          </sl:field>
+          <sl:field th:field="*{password}">
+            <sl:field-label>Password</sl:field-label>
+            <sl:input type="password" autocomplete="new-password"/>
+            <sl:field-error/>
+          </sl:field>
+          <sl:button type="submit">Create account</sl:button>
+        </sl:field-group>
+      </form>
+    </sl:card-content>
+    <sl:card-footer border>
+      <p class="muted">Already registered? <a th:href="@{/login}">Sign in</a></p>
+    </sl:card-footer>
+  </sl:card>
+</div>
+</body>
+</html>

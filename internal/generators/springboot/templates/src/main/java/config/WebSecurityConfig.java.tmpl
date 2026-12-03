@@ -15,12 +15,16 @@ class WebSecurityConfig {
         "/js/**",
         "/images/**",
         "/webjars/**",
+{{- if .ShadleafEnabled }}
+        "/shadleaf/**",
+{{- end }}
         "/favicon.ico",
         "/actuator/health/**",
         "/actuator/info/**",
         "/error",
         "/login",
-        "/registration"
+        "/registration"{{ if .ShadleafEnabled }},
+        "/"{{ end }}
     };
 
     @Bean
@@ -30,7 +34,12 @@ class WebSecurityConfig {
                 .anyRequest()
                 .authenticated());
 
+{{- if .ShadleafEnabled }}
+        http.formLogin(formLogin ->
+                formLogin.loginPage("/login").defaultSuccessUrl("/dashboard").permitAll());
+{{- else }}
         http.formLogin(formLogin -> formLogin.loginPage("/login").permitAll());
+{{- end }}
 
         http.logout(logout -> logout
                 .logoutRequestMatcher(PathPatternRequestMatcher.pathPattern("/logout"))

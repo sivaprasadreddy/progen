@@ -12,7 +12,7 @@ Progen Desktop gives you a graphical alternative to answering prompts in the ter
 | Section  | Options                                                                                                 |
 |----------|---------------------------------------------------------------------------------------------------------|
 | Project  | Application name and version, Group ID, Artifact ID, base package, build tool (Maven or Gradle), task runner (Mise or Taskfile with SDKMAN) |
-| Frontend | None (REST API), Thymeleaf, JTE, Angular, or React; optional HTMX for Thymeleaf and JTE                   |
+| Frontend | None (REST API), Thymeleaf, JTE, Angular, or React; optional HTMX for Thymeleaf and JTE, and Shadleaf for Thymeleaf |
 | Database | PostgreSQL, MySQL, or MariaDB; Spring Data JPA, Spring JdbcClient, or jOOQ; Flyway or Liquibase          |
 | Features | Spring Cloud AWS, Email, RabbitMQ, Redis Caching, OpenTelemetry, Kubernetes manifests, Axelix            |
 | AI       | Spring AI chat model providers: Ollama, OpenAI, Anthropic                                                |
@@ -73,7 +73,7 @@ Download the archive for your platform from the [Releases](https://github.com/si
    - **Project** – enter the application name, version, Group ID and Artifact ID, and pick the build tool
      and task runner (Mise by default, or Taskfile with SDKMAN).
      The package name is filled in from the Group ID and Artifact ID until you change it.
-   - **Frontend** – pick a frontend, and HTMX if you chose Thymeleaf or JTE.
+   - **Frontend** – pick a frontend, and HTMX if you chose Thymeleaf or JTE. With Thymeleaf you can choose Shadleaf components instead of Tailwind CSS.
    - **Database** – pick the database, persistence framework, and migration tool.
    - **Features** – select optional features and Spring AI model providers.
 3. **Review** – check your selections and click **Generate**. You can change the application name, version,

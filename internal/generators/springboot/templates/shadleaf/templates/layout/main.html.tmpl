@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:fragment="layout(pageTitle, breadcrumb, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${pageTitle} - #{app.name}|">{{ .AppName }}</title>
+  <th:block th:replace="~{sl/layout :: theme-script}"></th:block>
+  <th:block th:replace="~{sl/layout :: assets}"></th:block>
+{{- if .HTMXSupport }}
+  <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}" defer></script>
+{{- end }}
+  <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+<sl:skip-link/>
+<sl:sidebar-provider>
+  <sl:sidebar variant="inset" collapsible="icon">
+    <sl:sidebar-header>
+      <sl:sidebar-menu>
+        <sl:sidebar-menu-item>
+          <sl:sidebar-menu-button th:href="@{/dashboard}" size="lg" th:tooltip="#{app.name}">
+            <sl:slot name="icon-start"><span class="app-logo"><sl:icon name="leaf"/></span></sl:slot>
+            <strong th:text="#{app.name}">{{ .AppName }}</strong>
+            <small>Workspace</small>
+          </sl:sidebar-menu-button>
+        </sl:sidebar-menu-item>
+      </sl:sidebar-menu>
+    </sl:sidebar-header>
+    <sl:sidebar-content>
+      <sl:sidebar-group id="nav-application">
+        <sl:sidebar-group-label>Application</sl:sidebar-group-label>
+        <sl:sidebar-menu>
+          <sl:sidebar-menu-item>
+            <sl:sidebar-menu-button th:href="@{/dashboard}" th:active="${#slNav.current('/dashboard')}" tooltip="Dashboard">
+              <sl:slot name="icon-start"><sl:icon name="layout-dashboard"/></sl:slot>
+              Dashboard
+            </sl:sidebar-menu-button>
+          </sl:sidebar-menu-item>
+          <sl:sidebar-menu-item>
+            <sl:sidebar-menu-button th:href="@{/}" th:active="${#slNav.current('/')}" tooltip="Home">
+              <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+              Home
+            </sl:sidebar-menu-button>
+          </sl:sidebar-menu-item>
+        </sl:sidebar-menu>
+      </sl:sidebar-group>
+      <sl:sidebar-group id="nav-resources">
+        <sl:sidebar-group-label>Resources</sl:sidebar-group-label>
+        <sl:sidebar-menu>
+          <sl:sidebar-menu-item collapsible>
+            <sl:sidebar-menu-button tooltip="Shadleaf">
+              <sl:slot name="icon-start"><sl:icon name="book-open"/></sl:slot>
+              Shadleaf
+            </sl:sidebar-menu-button>
+            <sl:sidebar-menu-sub>
+              <sl:sidebar-menu-sub-item>
+                <sl:sidebar-menu-sub-button href="https://shadleaf.dev/{{ .ShadleafVersion }}/components/">Components</sl:sidebar-menu-sub-button>
+              </sl:sidebar-menu-sub-item>
+              <sl:sidebar-menu-sub-item>
+                <sl:sidebar-menu-sub-button href="https://shadleaf.dev/{{ .ShadleafVersion }}/layouts/">Layouts</sl:sidebar-menu-sub-button>
+              </sl:sidebar-menu-sub-item>
+              <sl:sidebar-menu-sub-item>
+                <sl:sidebar-menu-sub-button href="https://shadleaf.dev/{{ .ShadleafVersion }}/guides/adjustability/">Guides</sl:sidebar-menu-sub-button>
+              </sl:sidebar-menu-sub-item>
+            </sl:sidebar-menu-sub>
+          </sl:sidebar-menu-item>
+        </sl:sidebar-menu>
+      </sl:sidebar-group>
+    </sl:sidebar-content>
+    <sl:sidebar-footer>
+      <sl:user-menu>
+        <sl:dropdown-menu-item as="a" th:href="@{/}"><sl:icon name="house"/>Home</sl:dropdown-menu-item>
+      </sl:user-menu>
+    </sl:sidebar-footer>
+  </sl:sidebar>
+  <sl:sidebar-inset>
+    <sl:site-header>
+      <sl:sidebar-trigger/>
+      <sl:separator orientation="vertical"/>
+      <sl:breadcrumb>
+        <sl:breadcrumb-list>
+          <th:block th:replace="${breadcrumb}"></th:block>
+        </sl:breadcrumb-list>
+      </sl:breadcrumb>
+      <sl:slot name="end"><sl:theme-toggle/></sl:slot>
+    </sl:site-header>
+    <div class="page">
+      <h1 th:text="${pageTitle}"></h1>
+      <th:block th:if="${successMessage}">
+        <sl:alert class="flash" role="status">
+          <sl:icon name="circle-check"/>
+          <sl:alert-title><span th:text="${successMessage}">Success</span></sl:alert-title>
+        </sl:alert>
+      </th:block>
+      <th:block th:if="${errorMessage}">
+        <sl:alert class="flash" variant="destructive" role="alert">
+          <sl:icon name="circle-alert"/>
+          <sl:alert-title><span th:text="${errorMessage}">Error</span></sl:alert-title>
+        </sl:alert>
+      </th:block>
+      <div th:replace="${content}"></div>
+    </div>
+  </sl:sidebar-inset>
+</sl:sidebar-provider>
+<div id="modal-root"></div>
+<sl:toaster>
+  <sl:toast th:each="toast : ${toasts}" th:title="${toast.title}" th:description="${toast.description}"
+            th:variant="${toast.variant}" th:duration="${toast.duration}"/>
+</sl:toaster>
+</body>
+</html>

@@ -24,6 +24,11 @@ class UserController {
         return "login";
     }
 
+    @GetMapping("/dashboard")
+    String dashboard() {
+        return "dashboard";
+    }
+
     @GetMapping("/registration")
     String registrationForm(Model model) {
         model.addAttribute("user", new UserRegistrationForm("", "", ""));

@@ -79,6 +79,7 @@ those constants. Only edit `versions.go` — never hardcode versions in template
 | htmxVersion | Maven Central | org.webjars.npm:htmx.org |
 | htmxSpringBootThymeleafVersion | Maven Central | io.github.wimdeblauwe:htmx-spring-boot-thymeleaf |
 | htmxSpringBootVersion | Maven Central | io.github.wimdeblauwe:htmx-spring-boot |
+| shadleafVersion | Maven Central | io.github.wimdeblauwe:shadleaf-spring-boot-starter (needs Spring Boot 4) |
 | jteVersion | Maven Central | gg.jte:jte-spring-boot-starter-4 (also used for the jte Maven/Gradle plugins) |
 | springAIVersion | Maven Central | org.springframework.ai:spring-ai-bom (Spring AI BOM; Ollama/OpenAI/Anthropic starters) |
 | datasourceMicrometerSpringBootVersion | Maven Central | net.ttddyy.observation:datasource-micrometer-spring-boot |

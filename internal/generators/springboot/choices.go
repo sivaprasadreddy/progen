@@ -75,11 +75,15 @@ var baseFeatures = []string{
 }
 
 // AvailableFeatures returns the optional features that can be enabled for the given frontend.
-// HTMX is only offered for server-rendered views.
+// HTMX is only offered for server-rendered views, and Shadleaf only for Thymeleaf.
 func AvailableFeatures(frontend Frontend) []string {
 	features := slices.Clone(baseFeatures)
-	if (ProjectConfig{Frontend: frontend}).ServerRenderedViews() {
+	pc := ProjectConfig{Frontend: frontend}
+	if pc.ServerRenderedViews() {
 		features = append(features, FeatureHTMXSupport)
+	}
+	if pc.ThymeleafSupport() {
+		features = append(features, FeatureShadleafSupport)
 	}
 	return features
 }
@@ -91,6 +95,7 @@ func (pc *ProjectConfig) SetFeatures(features []string) {
 	pc.AxelixSupport = slices.Contains(features, FeatureAxelixSupport)
 	pc.SpringCloudAWSSupport = slices.Contains(features, FeatureSpringCloudAWSSupport)
 	pc.HTMXSupport = pc.ServerRenderedViews() && slices.Contains(features, FeatureHTMXSupport)
+	pc.ShadleafSupport = pc.ThymeleafSupport() && slices.Contains(features, FeatureShadleafSupport)
 	pc.EmailSupport = slices.Contains(features, FeatureEmailSupport)
 	pc.RabbitMQSupport = slices.Contains(features, FeatureRabbitMQSupport)
 	pc.RedisCachingSupport = slices.Contains(features, FeatureRedisCachingSupport)
@@ -109,6 +114,7 @@ func (pc ProjectConfig) EnabledFeatures() []string {
 		FeatureOpenTelemetrySupport:  pc.OpenTelemetrySupport,
 		FeatureK8sSupport:            pc.K8sSupport,
 		FeatureHTMXSupport:           pc.HTMXSupport,
+		FeatureShadleafSupport:       pc.ShadleafSupport,
 	}
 	var result []string
 	for _, f := range AvailableFeatures(pc.Frontend) {

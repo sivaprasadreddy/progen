@@ -36,6 +36,14 @@ springdoc.swagger-ui.enabled=false
 springdoc.paths-to-match=/api/**
 {{- end }}
 
+{{- if .ShadleafEnabled }}
+#### Shadleaf ####
+# The visual identity of the components: vega, lyra, nova, maia, mira, luma, rhea, sera or sketch.
+shadleaf.skin=${SHADLEAF_SKIN:vega}
+# standalone: Shadleaf's compiled CSS without Tailwind CSS; style your own markup in static/css/application.css.
+shadleaf.assets.variant=standalone
+{{- end }}
+
 {{- if .JTESupport }}
 #### jte ####
 # Templates are compiled into Java classes at build time by the jte Maven/Gradle plugin.

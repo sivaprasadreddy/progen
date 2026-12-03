@@ -45,6 +45,7 @@ func TestGenerateSpringBootWithAllFeatures(t *testing.T) {
 		migrationTool         sb.DbMigrationTool
 		SpringCloudAWSSupport bool
 		HTMXSupport           bool
+		ShadleafSupport       bool
 		EmailSupport          bool
 		RabbitMQSupport       bool
 		RedisCachingSupport   bool
@@ -52,22 +53,27 @@ func TestGenerateSpringBootWithAllFeatures(t *testing.T) {
 		K8sSupport            bool
 		SpringAIModels        []sb.AIModelProvider
 	}{
-		{sb.FrontendThymeleaf, sb.Maven, sb.SpringDataJPA, sb.MySQL, sb.Flyway, true, true, true, true, true, true, true, []sb.AIModelProvider{sb.AIModelOllama, sb.AIModelOpenAI, sb.AIModelAnthropic}},
-		{sb.FrontendThymeleaf, sb.Gradle, sb.SpringJdbcClient, sb.PostgreSQL, sb.Liquibase, true, true, false, false, false, true, true, []sb.AIModelProvider{sb.AIModelOpenAI}},
-		{sb.FrontendJTE, sb.Maven, sb.SpringDataJPA, sb.PostgreSQL, sb.Flyway, false, true, false, false, false, false, false, []sb.AIModelProvider{sb.AIModelAnthropic}},
-		{sb.FrontendJTE, sb.Gradle, sb.SpringJOOQ, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, []sb.AIModelProvider{sb.AIModelOllama}},
-		{sb.FrontendNone, sb.Maven, sb.SpringJdbcClient, sb.MariaDB, sb.Flyway, true, false, false, false, false, false, false, nil},
-		{sb.FrontendNone, sb.Gradle, sb.SpringDataJPA, sb.PostgreSQL, sb.Liquibase, true, false, true, false, false, false, false, nil},
-		{sb.FrontendAngular, sb.Maven, sb.SpringJdbcClient, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, nil},
-		{sb.FrontendAngular, sb.Gradle, sb.SpringDataJPA, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, nil},
-		{sb.FrontendReact, sb.Maven, sb.SpringDataJPA, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, nil},
-		{sb.FrontendReact, sb.Gradle, sb.SpringJdbcClient, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, nil},
-		{sb.FrontendNone, sb.Maven, sb.SpringJOOQ, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, nil},
-		{sb.FrontendNone, sb.Gradle, sb.SpringJOOQ, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, nil},
+		{sb.FrontendThymeleaf, sb.Maven, sb.SpringDataJPA, sb.MySQL, sb.Flyway, true, true, false, true, true, true, true, true, []sb.AIModelProvider{sb.AIModelOllama, sb.AIModelOpenAI, sb.AIModelAnthropic}},
+		{sb.FrontendThymeleaf, sb.Gradle, sb.SpringJdbcClient, sb.PostgreSQL, sb.Liquibase, true, true, true, false, false, false, true, true, []sb.AIModelProvider{sb.AIModelOpenAI}},
+		{sb.FrontendThymeleaf, sb.Maven, sb.SpringJOOQ, sb.PostgreSQL, sb.Flyway, false, true, true, false, false, false, false, false, nil},
+		{sb.FrontendJTE, sb.Maven, sb.SpringDataJPA, sb.PostgreSQL, sb.Flyway, false, true, false, false, false, false, false, false, []sb.AIModelProvider{sb.AIModelAnthropic}},
+		{sb.FrontendJTE, sb.Gradle, sb.SpringJOOQ, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, false, []sb.AIModelProvider{sb.AIModelOllama}},
+		{sb.FrontendNone, sb.Maven, sb.SpringJdbcClient, sb.MariaDB, sb.Flyway, true, false, false, false, false, false, false, false, nil},
+		{sb.FrontendNone, sb.Gradle, sb.SpringDataJPA, sb.PostgreSQL, sb.Liquibase, true, false, false, true, false, false, false, false, nil},
+		{sb.FrontendAngular, sb.Maven, sb.SpringJdbcClient, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, false, nil},
+		{sb.FrontendAngular, sb.Gradle, sb.SpringDataJPA, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, false, nil},
+		{sb.FrontendReact, sb.Maven, sb.SpringDataJPA, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, false, nil},
+		{sb.FrontendReact, sb.Gradle, sb.SpringJdbcClient, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, false, nil},
+		{sb.FrontendNone, sb.Maven, sb.SpringJOOQ, sb.PostgreSQL, sb.Flyway, false, false, false, false, false, false, false, false, nil},
+		{sb.FrontendNone, sb.Gradle, sb.SpringJOOQ, sb.MySQL, sb.Liquibase, false, false, false, false, false, false, false, false, nil},
 	}
 
 	for _, tt := range options {
-		passed := t.Run(tt.frontend.String()+"-"+tt.buildTool.String()+"-"+tt.persistenceType.String()+"-"+tt.dbType.String()+"-"+tt.migrationTool.String(), func(t *testing.T) {
+		name := tt.frontend.String()
+		if tt.ShadleafSupport {
+			name += "+Shadleaf"
+		}
+		passed := t.Run(name+"-"+tt.buildTool.String()+"-"+tt.persistenceType.String()+"-"+tt.dbType.String()+"-"+tt.migrationTool.String(), func(t *testing.T) {
 			t.Logf("Generating App with Options: %+v", tt)
 			appName := "springboot-demo-" + strconv.FormatInt(time.Now().UTC().UnixNano(), 10)
 
@@ -85,6 +91,7 @@ func TestGenerateSpringBootWithAllFeatures(t *testing.T) {
 				DbMigrationTool:       tt.migrationTool,
 				SpringCloudAWSSupport: tt.SpringCloudAWSSupport,
 				HTMXSupport:           tt.HTMXSupport,
+				ShadleafSupport:       tt.ShadleafSupport,
 				EmailSupport:          tt.EmailSupport,
 				RabbitMQSupport:       tt.RabbitMQSupport,
 				RedisCachingSupport:   tt.RedisCachingSupport,

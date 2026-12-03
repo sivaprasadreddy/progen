@@ -47,8 +47,11 @@ ext {
 {{- if .SpringAISupport }}
   set("springAiVersion", "{{ .SpringAIVersion }}")
 {{- end }}
-{{- if or .ThymeleafSupport .JTESupport }}
+{{- if and .ServerRenderedViews (not .ShadleafEnabled) }}
   set("fontawesomeVersion", "{{ .FontAwesomeVersion }}")
+{{- end }}
+{{- if .ShadleafEnabled }}
+  set("shadleafVersion", "{{ .ShadleafVersion }}")
 {{- end }}
 {{- if .HTMXSupport }}
   set("htmxVersion", "{{ .HtmxVersion }}")
@@ -89,7 +92,11 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-security"
     {{- if .ThymeleafSupport }}
     implementation "org.springframework.boot:spring-boot-starter-thymeleaf"
+    {{- if .ShadleafEnabled }}
+    implementation "io.github.wimdeblauwe:shadleaf-spring-boot-starter:${shadleafVersion}"
+    {{- else }}
     implementation "nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect"
+    {{- end }}
     implementation "org.thymeleaf.extras:thymeleaf-extras-springsecurity6"
     {{- if .HTMXSupport }}
     implementation "io.github.wimdeblauwe:htmx-spring-boot-thymeleaf:${htmxSpringBootThymeleafVersion}"
@@ -163,7 +170,9 @@ dependencies {
     {{- end }}
     {{- if or .ThymeleafSupport .JTESupport }}
     implementation "org.webjars:webjars-locator-lite"
+    {{- if not .ShadleafEnabled }}
     implementation "org.webjars:font-awesome:${fontawesomeVersion}"
+    {{- end }}
     {{- end }}
     {{- if .HTMXSupport }}
     implementation "org.webjars.npm:htmx.org:${htmxVersion}"

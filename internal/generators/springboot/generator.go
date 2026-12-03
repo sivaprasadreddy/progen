@@ -35,6 +35,7 @@ type ProjectConfig struct {
 	TaskRunner            TaskRunner
 	SpringCloudAWSSupport bool
 	HTMXSupport           bool
+	ShadleafSupport       bool
 	EmailSupport          bool
 	RabbitMQSupport       bool
 	RedisCachingSupport   bool
@@ -67,6 +68,12 @@ func (pc ProjectConfig) ThymeleafSupport() bool {
 // JTESupport reports whether JTE server-rendered views should be generated.
 func (pc ProjectConfig) JTESupport() bool {
 	return pc.Frontend == FrontendJTE
+}
+
+// ShadleafEnabled reports whether the Thymeleaf views are built with the Shadleaf
+// component library instead of Tailwind CSS. Shadleaf only applies to Thymeleaf.
+func (pc ProjectConfig) ShadleafEnabled() bool {
+	return pc.ThymeleafSupport() && pc.ShadleafSupport
 }
 
 // ServerRenderedViews reports whether the app uses a server-side view template engine.
@@ -144,6 +151,7 @@ var defaultProjectConfig = ProjectConfig{
 	TaskRunner:            TaskRunnerMise,
 	SpringCloudAWSSupport: false,
 	HTMXSupport:           false,
+	ShadleafSupport:       false,
 	EmailSupport:          false,
 	RabbitMQSupport:       false,
 	RedisCachingSupport:   false,
@@ -197,6 +205,7 @@ func Generate(ctx context.Context, pc ProjectConfig, opts GenerateOptions) (Gene
 	if pc.TaskRunner == "" {
 		pc.TaskRunner = defaultProjectConfig.TaskRunner
 	}
+	pc.ShadleafSupport = pc.ShadleafEnabled()
 	if err := pc.Validate(); err != nil {
 		return GenerateResult{}, err
 	}

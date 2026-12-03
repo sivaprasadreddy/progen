@@ -183,6 +183,10 @@ func SanitizeConfig(pc ProjectConfig) (ProjectConfig, []string) {
 		}
 		pc.TaskRunner = defaultProjectConfig.TaskRunner
 	}
+	if pc.ShadleafSupport && !pc.ThymeleafSupport() {
+		warn("ShadleafSupport requires the %s frontend. Disabling Shadleaf.", FrontendThymeleaf)
+		pc.ShadleafSupport = false
+	}
 	for _, m := range pc.SpringAIModels {
 		if !m.IsValid() {
 			warn("SpringAIModels entry '%s' is invalid. Valid values: %v. Ignoring it.", m, allAIModelProviders)

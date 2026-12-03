@@ -18,6 +18,7 @@ const (
 	htmxVersion                            = "4.0.2"
 	htmxSpringBootThymeleafVersion         = "6.0.1"
 	htmxSpringBootVersion                  = "6.0.1"
+	shadleafVersion                        = "1.1.0"
 	jteVersion                             = "3.2.5"
 	springAIVersion                        = "2.1.0"
 	datasourceMicrometerSpringBootVersion  = "2.3.1"
@@ -71,6 +72,7 @@ type Versions struct {
 	HtmxVersion                            string
 	HtmxSpringBootThymeleafVersion         string
 	HtmxSpringBootVersion                  string
+	ShadleafVersion                        string
 	JteVersion                             string
 	SpringAIVersion                        string
 	DatasourceMicrometerSpringBootVersion  string
@@ -124,6 +126,7 @@ func defaultVersions() Versions {
 		HtmxVersion:                            htmxVersion,
 		HtmxSpringBootThymeleafVersion:         htmxSpringBootThymeleafVersion,
 		HtmxSpringBootVersion:                  htmxSpringBootVersion,
+		ShadleafVersion:                        shadleafVersion,
 		JteVersion:                             jteVersion,
 		SpringAIVersion:                        springAIVersion,
 		DatasourceMicrometerSpringBootVersion:  datasourceMicrometerSpringBootVersion,

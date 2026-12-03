@@ -29,8 +29,11 @@
 {{- if .EmailSupport }}
         <tc-mailpit.version>{{ .TcMailpitVersion }}</tc-mailpit.version>
 {{- end }}
-{{- if or .ThymeleafSupport .JTESupport }}
+{{- if and .ServerRenderedViews (not .ShadleafEnabled) }}
         <font_awesome.version>{{ .FontAwesomeVersion }}</font_awesome.version>
+{{ end }}
+{{- if .ShadleafEnabled }}
+        <shadleaf.version>{{ .ShadleafVersion }}</shadleaf.version>
 {{ end }}
 {{- if .HTMXSupport }}
         <htmx.org.version>{{ .HtmxVersion }}</htmx.org.version>
@@ -118,10 +121,18 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
+        {{- if .ShadleafEnabled }}
+        <dependency>
+            <groupId>io.github.wimdeblauwe</groupId>
+            <artifactId>shadleaf-spring-boot-starter</artifactId>
+            <version>${shadleaf.version}</version>
+        </dependency>
+        {{- else }}
         <dependency>
             <groupId>nz.net.ultraq.thymeleaf</groupId>
             <artifactId>thymeleaf-layout-dialect</artifactId>
         </dependency>
+        {{- end }}
         <dependency>
             <groupId>org.thymeleaf.extras</groupId>
             <artifactId>thymeleaf-extras-springsecurity6</artifactId>
@@ -290,11 +301,13 @@
             <groupId>org.webjars</groupId>
             <artifactId>webjars-locator-lite</artifactId>
         </dependency>
+        {{- if not .ShadleafEnabled }}
         <dependency>
             <groupId>org.webjars</groupId>
             <artifactId>font-awesome</artifactId>
             <version>${font_awesome.version}</version>
         </dependency>
+        {{- end }}
         {{ end }}
         {{- if .HTMXSupport }}
         <dependency>

@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -255,6 +256,41 @@ func TestHTMXGoesWithServerRenderedFrontends(t *testing.T) {
 	click(t, tt, "React")
 	if w.selection.Frontend.HTMX || tt.HasText("HTMX") {
 		t.Errorf("HTMX kept with React: %+v", w.selection.Frontend)
+	}
+}
+
+func TestShadleafGoesWithThymeleaf(t *testing.T) {
+	w := newTestWizard(t, nil)
+	tt := viewTester(w)
+	click(t, tt, "Get started")
+	goToSection(t, tt, "Frontend")
+	click(t, tt, "JTE")
+	if tt.HasText("Shadleaf") {
+		t.Error("Shadleaf offered without Thymeleaf")
+	}
+	click(t, tt, "Thymeleaf")
+	click(t, tt, "Shadleaf")
+	if !w.selection.Frontend.Shadleaf {
+		t.Fatalf("Shadleaf not chosen: %+v", w.selection.Frontend)
+	}
+	if tt.HasText("Vega") || tt.HasText("Lyra") {
+		t.Error("skins offered: the skin is set in the generated project's properties")
+	}
+	if got := templateSummary(w.configuration()); !strings.Contains(got, "Thymeleaf + Shadleaf") {
+		t.Errorf("summary %q", got)
+	}
+	next(t, w, tt)
+	if w.step != stepReview || !tt.HasText("Shadleaf") {
+		t.Fatalf("Review does not show Shadleaf: %q", tt.Texts())
+	}
+
+	w.setFrontend(config.FrontendJTE)
+	if c := w.configuration(); c.Frontend.Shadleaf {
+		t.Errorf("Shadleaf kept with JTE: %+v", c.Frontend)
+	}
+	w.setFrontend(config.FrontendThymeleaf)
+	if w.selection.Frontend.Shadleaf {
+		t.Error("Shadleaf came back after switching frontends")
 	}
 }
 

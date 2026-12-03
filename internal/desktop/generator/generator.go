@@ -244,6 +244,7 @@ func toProjectConfig(configuration config.GeneratorConfiguration) springboot.Pro
 		K8sSupport:            slices.Contains(features, config.FeatureKubernetes),
 		AxelixSupport:         slices.Contains(features, config.FeatureAxelix),
 		HTMXSupport:           configuration.Frontend.HTMX && config.IsServerRendered(configuration.Frontend.Type),
+		ShadleafSupport:       configuration.Frontend.Shadleaf && configuration.Frontend.Type == config.FrontendThymeleaf,
 		SpringAIModels:        aiModels,
 	}
 }

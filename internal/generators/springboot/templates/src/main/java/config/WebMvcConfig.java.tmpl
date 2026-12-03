@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration;
 {{- if .RestApiEnabled }}
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 {{ end }}
-{{- if .JTESupport }}
+{{- if or .JTESupport .ShadleafEnabled }}
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 {{- end }}
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -28,7 +28,7 @@ class WebMvcConfig implements WebMvcConfigurer {
     }
     {{ end }}
 
-    {{- if .JTESupport }}
+    {{- if or .JTESupport .ShadleafEnabled }}
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
         registry.addViewController("/").setViewName("index");

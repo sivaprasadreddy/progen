@@ -105,6 +105,8 @@ type ProjectSettings struct {
 type FrontendSettings struct {
 	Type FrontendType `json:"type"`
 	HTMX bool         `json:"htmxSupport"`
+	// Shadleaf builds the Thymeleaf views with Shadleaf components instead of Tailwind CSS.
+	Shadleaf bool `json:"shadleafSupport,omitempty"`
 }
 
 // DatabaseSettings selects the generated project's database stack.
@@ -165,6 +167,9 @@ func Validate(configuration GeneratorConfiguration) error {
 	}
 	if frontend.HTMX && !IsServerRendered(frontend.Type) {
 		return errors.New("HTMX support requires the Thymeleaf or JTE frontend")
+	}
+	if frontend.Shadleaf && frontend.Type != FrontendThymeleaf {
+		return errors.New("Shadleaf requires the Thymeleaf frontend")
 	}
 
 	database := configuration.Database

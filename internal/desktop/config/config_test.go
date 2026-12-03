@@ -34,6 +34,7 @@ func TestValidateRejectsInvalidCombinations(t *testing.T) {
 		"htmx with react":     func(c *GeneratorConfiguration) { c.Frontend.Type = FrontendReact; c.Frontend.HTMX = true },
 		"htmx without views":  func(c *GeneratorConfiguration) { c.Frontend.HTMX = true },
 		"unknown ai provider": func(c *GeneratorConfiguration) { c.AIModels = []AIModel{"gemini"} },
+		"shadleaf with jte":   func(c *GeneratorConfiguration) { c.Frontend.Type = FrontendJTE; c.Frontend.Shadleaf = true },
 		"unknown feature":     func(c *GeneratorConfiguration) { c.Features = []Feature{"htmx"} },
 	}
 	for name, mutate := range cases {

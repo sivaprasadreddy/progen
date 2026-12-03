@@ -547,6 +547,7 @@ progen --help</code></pre>
   "TaskRunner": "Mise",
   "SpringCloudAWSSupport": false,
   "HTMXSupport": false,
+  "ShadleafSupport": false,
   "EmailSupport": false,
   "RabbitMQSupport": false,
   "RedisCachingSupport": false,
@@ -632,6 +633,7 @@ progen --help</code></pre>
                 <thead><tr><th>Feature</th><th>What it adds</th></tr></thead>
                 <tbody>
                 <tr><td>HTMX</td><td>htmx-spring-boot integration for dynamic server-driven UI (Thymeleaf and JTE only)</td></tr>
+                <tr><td>Shadleaf</td><td><a href="https://shadleaf.dev/">Shadleaf</a> UI components for Thymeleaf instead of TailwindCSS, with a site-header layout for public pages and a sidebar layout for signed-in pages (Thymeleaf only). The generated project sets <code>shadleaf.skin=${SHADLEAF_SKIN:vega}</code>; set <code>SHADLEAF_SKIN</code> to <code>vega</code> (default), <code>lyra</code>, <code>nova</code>, <code>maia</code>, <code>mira</code>, <code>luma</code>, <code>rhea</code>, <code>sera</code> or <code>sketch</code></td></tr>
                 <tr><td>Spring Cloud AWS</td><td>AWS integration configured via Floci</td></tr>
                 <tr><td>Spring RabbitMQ</td><td>Messaging configuration using Spring AMQP</td></tr>
                 <tr><td>Spring AI</td><td>Chat model integration via Spring AI &mdash; choose any of Ollama, OpenAI, Anthropic (<code>"SpringAIModels": ["ollama", "openai", "anthropic"]</code>)</td></tr>

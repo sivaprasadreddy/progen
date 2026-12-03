@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Dashboard', ~{::breadcrumb}, ~{::#page-content})}">
+<body>
+<th:block th:ref="breadcrumb">
+  <sl:breadcrumb-item>
+    <sl:breadcrumb-page>Dashboard</sl:breadcrumb-page>
+  </sl:breadcrumb-item>
+</th:block>
+<div id="page-content">
+  <p class="lead">Welcome back, <span th:text="${#slUser.current.name}">User</span>.</p>
+  <div class="card-grid">
+    <sl:card>
+      <sl:card-header>
+        <sl:card-title level="2">Build your pages</sl:card-title>
+        <sl:card-description>Pages for signed-in users use the main layout.</sl:card-description>
+      </sl:card-header>
+      <sl:card-content>
+        <p>Pass a title, the breadcrumb and the content to <code>layout/main</code>, as this page does.</p>
+      </sl:card-content>
+      <sl:card-footer>
+        <sl:button as="a" href="https://shadleaf.dev/{{ .ShadleafVersion }}/layouts/collapses-to-icons/" variant="outline">The layout</sl:button>
+      </sl:card-footer>
+    </sl:card>
+    <sl:card>
+      <sl:card-header>
+        <sl:card-title level="2">Use the components</sl:card-title>
+        <sl:card-description>Buttons, forms, tables, dialogs and more.</sl:card-description>
+      </sl:card-header>
+      <sl:card-content>
+        <p>Every component is a Thymeleaf tag with the <code>sl:</code> prefix, rendered on the server.</p>
+      </sl:card-content>
+      <sl:card-footer>
+        <sl:button as="a" href="https://shadleaf.dev/{{ .ShadleafVersion }}/components/" variant="outline">Components</sl:button>
+      </sl:card-footer>
+    </sl:card>
+    <sl:card>
+      <sl:card-header>
+        <sl:card-title level="2">Change the look</sl:card-title>
+        <sl:card-description>The current skin is <code th:text="${@environment.getProperty('shadleaf.skin')}">vega</code>.</sl:card-description>
+      </sl:card-header>
+      <sl:card-content>
+        <p>Set the <code>SHADLEAF_SKIN</code> environment variable, or <code>shadleaf.skin</code> in <code>application.properties</code>, to switch to another skin.</p>
+      </sl:card-content>
+      <sl:card-footer>
+        <sl:button as="a" href="https://shadleaf.dev/{{ .ShadleafVersion }}/guides/adjustability/" variant="outline">Skins and themes</sl:button>
+      </sl:card-footer>
+    </sl:card>
+  </div>
+</div>
+</body>
+</html>

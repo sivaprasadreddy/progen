@@ -25,6 +25,7 @@ tcMailpitVersion|maven|ch.martinelli.oss:testcontainers-mailpit|
 fontAwesomeVersion|maven|org.webjars:font-awesome|
 htmxVersion|maven|org.webjars.npm:htmx.org|
 htmxSpringBootThymeleafVersion|maven|io.github.wimdeblauwe:htmx-spring-boot-thymeleaf|
+shadleafVersion|maven|io.github.wimdeblauwe:shadleaf-spring-boot-starter|
 htmxSpringBootVersion|maven|io.github.wimdeblauwe:htmx-spring-boot|
 jteVersion|maven|gg.jte:jte-spring-boot-starter-4|
 springAIVersion|maven|org.springframework.ai:spring-ai-bom|

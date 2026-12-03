@@ -33,6 +33,22 @@ func validConfiguration() config.GeneratorConfiguration {
 	}
 }
 
+func TestToProjectConfigMapsShadleafOnlyWithThymeleaf(t *testing.T) {
+	c := validConfiguration()
+	c.Frontend = config.FrontendSettings{Type: config.FrontendThymeleaf, Shadleaf: true}
+	if err := config.Validate(c); err != nil {
+		t.Fatalf("expected valid configuration, got %v", err)
+	}
+	if pc := toProjectConfig(c); !pc.ShadleafEnabled() {
+		t.Errorf("unexpected Shadleaf mapping: %+v", pc)
+	}
+
+	c.Frontend.Type = config.FrontendJTE
+	if pc := toProjectConfig(c); pc.ShadleafSupport {
+		t.Errorf("Shadleaf kept with JTE: %+v", pc)
+	}
+}
+
 func TestToProjectConfigMapsJTEWithHTMXAndAIModels(t *testing.T) {
 	c := validConfiguration()
 	c.Project.BuildTool = config.BuildToolGradle

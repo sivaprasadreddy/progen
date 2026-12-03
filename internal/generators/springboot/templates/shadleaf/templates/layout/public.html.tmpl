@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:fragment="layout(pageTitle, content)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${pageTitle} - #{app.name}|">{{ .AppName }}</title>
+  <th:block th:replace="~{sl/layout :: theme-script}"></th:block>
+  <th:block th:replace="~{sl/layout :: assets}"></th:block>
+{{- if .HTMXSupport }}
+  <script th:src="@{/webjars/htmx.org/dist/htmx.min.js}" defer></script>
+{{- end }}
+  <link rel="stylesheet" th:href="@{/css/application.css}">
+</head>
+<body>
+<sl:skip-link/>
+<sl:site-header>
+  <sl:button as="a" th:href="@{/}" variant="ghost">
+    <sl:slot name="icon-start"><span class="app-logo"><sl:icon name="leaf"/></span></sl:slot>
+    <span th:text="#{app.name}">{{ .AppName }}</span>
+  </sl:button>
+  <sl:slot name="end">
+    <sl:theme-toggle/>
+    <th:block th:if="${#slUser.signedIn}">
+      <sl:user-menu placement="header">
+        <sl:dropdown-menu-item as="a" th:href="@{/dashboard}"><sl:icon name="layout-dashboard"/>Dashboard</sl:dropdown-menu-item>
+      </sl:user-menu>
+    </th:block>
+    <th:block th:unless="${#slUser.signedIn}">
+      <sl:button as="a" th:href="@{/login}" variant="ghost" size="sm">Sign in</sl:button>
+      <sl:button as="a" th:href="@{/registration}" size="sm">Create an account</sl:button>
+    </th:block>
+  </sl:slot>
+</sl:site-header>
+<main id="main" class="page-public" tabindex="-1">
+  <th:block th:if="${successMessage}">
+    <sl:alert class="flash" role="status">
+      <sl:icon name="circle-check"/>
+      <sl:alert-title><span th:text="${successMessage}">Success</span></sl:alert-title>
+    </sl:alert>
+  </th:block>
+  <th:block th:if="${errorMessage}">
+    <sl:alert class="flash" variant="destructive" role="alert">
+      <sl:icon name="circle-alert"/>
+      <sl:alert-title><span th:text="${errorMessage}">Error</span></sl:alert-title>
+    </sl:alert>
+  </th:block>
+  <div th:replace="${content}"></div>
+</main>
+<sl:toaster>
+  <sl:toast th:each="toast : ${toasts}" th:title="${toast.title}" th:description="${toast.description}"
+            th:variant="${toast.variant}" th:duration="${toast.duration}"/>
+</sl:toaster>
+</body>
+</html>

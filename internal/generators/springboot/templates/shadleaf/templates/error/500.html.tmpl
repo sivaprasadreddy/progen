@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/public :: layout('Server Error', ~{::#page-content})}">
+<body>
+<div id="page-content" class="error-page">
+  <sl:empty>
+    <sl:empty-header>
+      <sl:empty-media variant="icon"><sl:icon name="server-crash"/></sl:empty-media>
+      <sl:empty-title level="1">500 - Server Error</sl:empty-title>
+      <sl:empty-description>Some error occurred while processing your request. Please try again later.</sl:empty-description>
+    </sl:empty-header>
+    <sl:empty-content>
+      <sl:button as="a" th:href="@{/}">
+        <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+        Go to Homepage
+      </sl:button>
+    </sl:empty-content>
+  </sl:empty>
+</div>
+</body>
+</html>

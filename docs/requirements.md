@@ -67,6 +67,7 @@ Each requirement is a feature or use case. Status values: `COMPLETED`, `IN PROGR
 | WEB-03 | Optional HTMX (with htmx-spring-boot) for Thymeleaf and JTE                 | COMPLETED |
 | WEB-04 | Single-page app with Angular, or React with Vite, styled with TailwindCSS    | COMPLETED |
 | WEB-05 | API documentation with Swagger UI (springdoc-openapi)                       | COMPLETED |
+| WEB-06 | Optional Shadleaf components for Thymeleaf, skin from SHADLEAF_SKIN (default vega) | COMPLETED |
 
 ## 7. Generated project: security and architecture
 

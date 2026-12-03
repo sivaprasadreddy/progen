@@ -131,6 +131,7 @@ func (t TaskRunner) IsValid() bool {
 
 const FeatureSpringCloudAWSSupport = "Spring Cloud AWS"
 const FeatureHTMXSupport = "HTMX"
+const FeatureShadleafSupport = "Shadleaf"
 const FeatureEmailSupport = "Email"
 const FeatureRabbitMQSupport = "RabbitMQ"
 const FeatureRedisCachingSupport = "Redis Caching"

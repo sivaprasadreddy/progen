@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/public :: layout('Sign in', ~{::#page-content})}">
+<body>
+<div id="page-content" class="auth">
+  <sl:card class="auth-card">
+    <sl:card-header>
+      <sl:card-title level="1">Welcome back</sl:card-title>
+      <sl:card-description>Sign in to your account.</sl:card-description>
+    </sl:card-header>
+    <sl:card-content>
+      <th:block th:if="${param.error}">
+        <sl:alert class="flash" variant="destructive">
+          <sl:icon name="circle-alert"/>
+          <sl:alert-title>Invalid email or password.</sl:alert-title>
+        </sl:alert>
+      </th:block>
+      <th:block th:if="${param.logout}">
+        <sl:alert class="flash">
+          <sl:icon name="circle-check"/>
+          <sl:alert-title>You have been logged out.</sl:alert-title>
+        </sl:alert>
+      </th:block>
+      <form id="loginForm" method="post" th:action="@{/login}">
+        <sl:field-group>
+          <sl:field for="username">
+            <sl:field-label>Email</sl:field-label>
+            <sl:input type="email" name="username" required autocomplete="email" placeholder="you@example.com"/>
+          </sl:field>
+          <sl:field for="password">
+            <sl:field-label>Password</sl:field-label>
+            <sl:input type="password" name="password" required autocomplete="current-password"/>
+          </sl:field>
+          <sl:button type="submit">Sign in</sl:button>
+        </sl:field-group>
+      </form>
+    </sl:card-content>
+    <sl:card-footer border>
+      <p class="muted">Not registered yet? <a th:href="@{/registration}">Create an account</a></p>
+    </sl:card-footer>
+  </sl:card>
+</div>
+</body>
+</html>

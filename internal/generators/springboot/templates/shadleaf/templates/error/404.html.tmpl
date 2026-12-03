@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/public :: layout('Page Not Found', ~{::#page-content})}">
+<body>
+<div id="page-content" class="error-page">
+  <sl:empty>
+    <sl:empty-header>
+      <sl:empty-media variant="icon"><sl:icon name="file-question-mark"/></sl:empty-media>
+      <sl:empty-title level="1">404 - Page Not Found</sl:empty-title>
+      <sl:empty-description>The resource you are looking for could not be found.</sl:empty-description>
+    </sl:empty-header>
+    <sl:empty-content>
+      <sl:button as="a" th:href="@{/}">
+        <sl:slot name="icon-start"><sl:icon name="house"/></sl:slot>
+        Go to Homepage
+      </sl:button>
+    </sl:empty-content>
+  </sl:empty>
+</div>
+</body>
+</html>

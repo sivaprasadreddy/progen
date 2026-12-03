@@ -1,0 +1,56 @@
+/*
+ * The application's own styles. Shadleaf's stylesheet styles its components, not the page
+ * around them, and has no utility classes: style your own markup here, with Shadleaf's tokens
+ * (var(--background), var(--muted-foreground), var(--radius), ...) so it follows the skin and
+ * the dark theme.
+ */
+
+/* The square behind the logo in the site header and the sidebar's header. */
+.app-logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--sidebar-primary);
+  color: var(--sidebar-primary-foreground);
+}
+.app-logo > svg { inline-size: 1rem; block-size: 1rem; }
+
+/* The page in the main layout: the header above it has its own padding. */
+.page { padding: 0 1rem 1rem; }
+.page > h1 { margin-block-end: 1rem; font-size: 1.5rem; font-weight: 600; }
+
+/* The page in the public layout, below the site header. */
+.page-public {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+}
+
+/* Flash messages above the page's content. */
+.flash { margin-block-end: 1rem; }
+
+.lead { margin-block-end: 1.5rem; font-size: 1.125rem; color: var(--muted-foreground); }
+.muted { color: var(--muted-foreground); font-size: 0.875rem; }
+.muted a { color: var(--foreground); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+
+/* The home page. */
+.hero { padding-block: 4rem; text-align: center; }
+.hero > h1 { margin-block-end: 1rem; font-size: 2.25rem; font-weight: 700; line-height: 1.2; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+/* Sign-in and registration: a card in the middle of the page. */
+.auth { display: grid; place-items: center; padding-block: 2rem; }
+.auth-card { inline-size: 100%; max-inline-size: 26rem; }
+
+/* Cards side by side, as many as fit. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+/* Error pages: the empty state in the middle of the space below the header. */
+.error-page { display: flex; min-block-size: 60vh; }

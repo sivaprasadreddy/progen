@@ -415,6 +415,10 @@ func (w *Wizard) frontendSection(c *ui.Context) {
 		optionGroup(c, "Additional Support", false, func() {
 			checkCard(c.Key("htmx"), f.HTMX, "HTMX", "Add HTMX for dynamic server-rendered pages", false,
 				func() { w.selection.Frontend.HTMX = !w.selection.Frontend.HTMX })
+			if f.Type == config.FrontendThymeleaf {
+				checkCard(c.Key("shadleaf"), f.Shadleaf, "Shadleaf", "Thymeleaf UI components instead of Tailwind CSS", false,
+					func() { w.selection.Frontend.Shadleaf = !w.selection.Frontend.Shadleaf })
+			}
 		})
 	}
 }
@@ -491,6 +495,13 @@ func (w *Wizard) reviewStep(c *ui.Context) {
 					htmx = "Enabled"
 				}
 				reviewRow(c, "HTMX Support", htmx)
+				if s.Frontend.Type == config.FrontendThymeleaf {
+					shadleaf := "Disabled"
+					if s.Frontend.Shadleaf {
+						shadleaf = "Enabled"
+					}
+					reviewRow(c, "Shadleaf", shadleaf)
+				}
 			})
 			reviewSection(c, "Database", func() {
 				reviewRow(c, "Database", label(s.Database.Engine))

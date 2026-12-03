@@ -48,6 +48,7 @@ func (j JteConfig) createSrcMainJte(pc ProjectConfig) error {
 		".jteroot":                ".jteroot",
 		"layout.jte.tmpl":         "layout.jte",
 		"index.jte.tmpl":          "index.jte",
+		"dashboard.jte.tmpl":      "dashboard.jte",
 		"login.jte.tmpl":          "login.jte",
 		"registration.jte.tmpl":   "registration.jte",
 		"error/403.jte.tmpl":      "error/403.jte",
