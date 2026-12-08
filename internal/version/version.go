@@ -2,4 +2,4 @@
 package version
 
 // Version is the current Progen release version.
-const Version = "v1.2.1-SNAPSHOT"
+const Version = "v2.0.0"
